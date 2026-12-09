@@ -3,8 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{TITLE}}</title>
+    <title>{{TITLE}} | LensaTerkini</title>
     <meta name="description" content="{{DESCRIPTION}}">
+    <link rel="canonical" href="{{CANONICAL_URL}}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{TITLE}}">
+    <meta property="og:description" content="{{DESCRIPTION}}">
+    <meta property="og:url" content="{{CANONICAL_URL}}">
+    <meta property="og:image" content="{{IMAGE_URL}}">
+    <meta property="og:site_name" content="LensaTerkini">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{TITLE}}">
+    <meta name="twitter:description" content="{{DESCRIPTION}}">
+    <meta name="twitter:image" content="{{IMAGE_URL}}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "NewsArticle",
+          "headline": "{{TITLE}}",
+          "description": "{{DESCRIPTION}}",
+          "image": ["{{IMAGE_URL}}"],
+          "datePublished": "{{DATE_PUBLISHED}}",
+          "dateModified": "{{DATE_PUBLISHED}}",
+          "author": {"@type": "Organization", "name": "Redaksi LensaTerkini", "url": "https://lensaterkini.my.id/"},
+          "publisher": {"@type": "Organization", "name": "LensaTerkini", "url": "https://lensaterkini.my.id/"},
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "{{CANONICAL_URL}}"}
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://lensaterkini.my.id/"},
+            {"@type": "ListItem", "position": 2, "name": "{{TITLE}}", "item": "{{CANONICAL_URL}}"}
+          ]
+        }
+      ]
+    }
+    </script>
     <style>
         body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; line-height: 1.6; }
         img { max-width: 100%; border-radius: 8px; }
@@ -14,26 +50,25 @@
 <body>
     <header>
         <h1>{{TITLE}}</h1>
+        <p><small>Redaksi LensaTerkini &middot; {{DATE_PUBLISHED}}</small></p>
     </header>
-    
+
     <script src="https://pl31470708.profitableratecpmnetwork.com/6f/e7/76/6fe776724aa6c362b50373f1a2c3d422.js"></script>
 
-    
     <div class="ad-container">
         <!-- Letakkan Script Adsterra Anda di sini -->
     </div>
 
     <main>
-        <img src="{{IMAGE_URL}}" alt="{{TITLE}}">
+        <img src="{{IMAGE_URL}}" alt="{{TITLE}}" loading="lazy" width="1200" height="630">
+        <p><small>Sumber gambar: {{IMAGE_CREDIT}}</small></p>
         <article>
             {{CONTENT}}
         </article>
+        <p><small>Sumber: {{SOURCE_NAME}} — {{SOURCE_URL}}</small></p>
     </main>
 
-   
     <div class="ad-container">
-       
-
         <script>
   atOptions = {
     'key' : '34e8a8453e65d906ec3b64040798743a',
@@ -45,5 +80,10 @@
 </script>
 <script src="https://www.highrevenueformat.com/34e8a8453e65d906ec3b64040798743a/invoke.js"></script>
     </div>
+
+    <footer>
+        <p>&copy; 2026 LensaTerkini Network.</p>
+        <nav><a href="/tentang.html">Tentang</a> | <a href="/kontak.html">Kontak</a> | <a href="/privasi.html">Privasi</a></nav>
+    </footer>
 </body>
 </html>
